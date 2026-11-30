@@ -16,7 +16,7 @@
 		reason?: string;
 	};
 
-	let region = $state<Region>('DE');
+	let region = $state<Region>('AIDEN');
 	let settings = $state<PoolSettings | null>(null);
 	let settingsLoading = $state(true);
 	let settingsError = $state('');

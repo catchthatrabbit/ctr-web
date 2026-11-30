@@ -3,11 +3,11 @@ import { test } from 'node:test';
 import { createPoolMcpHandler } from '../src/lib/server/poolMcp.ts';
 
 const pools = {
-	DE: { name: 'DACH', description: 'Germany', server: 'de.example', api: 'https://api.example' },
-	FI: { name: 'Nordic', description: 'Finland', server: 'fi.example' },
-	SG: { name: 'ASEAN', description: 'Singapore', server: 'sg.example' },
-	HK: { name: 'Far East', description: 'Hong Kong', server: 'hk.example' },
-	AM: { name: 'America', description: 'United States', server: 'am.example' }
+	AIDEN: { name: 'Aiden', description: 'Germany', server: 'aiden.example', api: 'https://api.example' },
+	WESLEY: { name: 'Wesley', description: 'Finland', server: 'wesley.example' },
+	HARPER: { name: 'Harper', description: 'Singapore', server: 'harper.example' },
+	ROWAN: { name: 'Rowan', description: 'Hong Kong', server: 'rowan.example' },
+	ELLIS: { name: 'Ellis', description: 'United States', server: 'ellis.example' }
 };
 
 async function rpc(handler, id, method, params = {}) {
@@ -37,7 +37,7 @@ test('advertises public read-only tools without exposing upstream API origins', 
 	assert.ok(listed.result.tools.every((tool) => tool.annotations.readOnlyHint));
 	const result = await rpc(handler, 2, 'tools/call', { name: 'list_pools', arguments: {} });
 	assert.equal(result.result.structuredContent.data.length, 5);
-	assert.equal(result.result.structuredContent.data[0].server, 'de.example');
+	assert.equal(result.result.structuredContent.data[0].server, 'aiden.example');
 	assert.equal(result.result.structuredContent.data[0].api, undefined);
 });
 
@@ -45,21 +45,21 @@ test('routes bounded queries and reports pool errors as MCP tool errors', async 
 	const calls = [];
 	const handler = createPoolMcpHandler(pools, async (region, endpoint, query) => {
 		calls.push({ region, endpoint, query: query?.toString() });
-		if (endpoint === 'stats') throw new Error('Pool DE API unavailable (502)');
+		if (endpoint === 'stats') throw new Error('Pool AIDEN API unavailable (502)');
 		return { ok: true };
 	});
 	const blocks = await rpc(handler, 1, 'tools/call', {
-		name: 'get_pool_blocks', arguments: { region: 'FI', kind: 'candidates', limit: 3, offset: 6 }
+		name: 'get_pool_blocks', arguments: { region: 'WESLEY', kind: 'candidates', limit: 3, offset: 6 }
 	});
 	assert.equal(blocks.result.structuredContent.data.ok, true);
-	assert.deepEqual(calls[0], { region: 'FI', endpoint: 'candidates_blocks', query: 'limit=3&offset=6' });
+	assert.deepEqual(calls[0], { region: 'WESLEY', endpoint: 'candidates_blocks', query: 'limit=3&offset=6' });
 	const stats = await rpc(handler, 2, 'tools/call', {
-		name: 'get_pool_stats', arguments: { region: 'DE' }
+		name: 'get_pool_stats', arguments: { region: 'AIDEN' }
 	});
 	assert.equal(stats.result.isError, true);
 	assert.match(stats.result.content[0].text, /502/);
 	const invalid = await rpc(handler, 3, 'tools/call', {
-		name: 'get_pool_blocks', arguments: { region: 'FI', limit: 51 }
+		name: 'get_pool_blocks', arguments: { region: 'WESLEY', limit: 51 }
 	});
 	assert.equal(invalid.result.isError, true);
 	assert.equal(calls.length, 2);

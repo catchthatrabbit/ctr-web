@@ -1,7 +1,7 @@
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod/v4';
 
-const regionSchema = z.enum(['DE', 'FI', 'SG', 'HK', 'AM']).describe('Pool region code');
+const regionSchema = z.enum(['AIDEN', 'WESLEY', 'HARPER', 'ROWAN', 'ELLIS']).describe('Pool region code');
 const addressSchema = z.string().regex(/^[0-9a-fA-F]{44}$/, 'Use a 44-character hex payout address');
 const limitSchema = z.number().int().min(1).max(50).default(10);
 const offsetSchema = z.number().int().min(0).max(100000).default(0);

@@ -15,7 +15,7 @@ Use `npm run check` for Svelte and TypeScript diagnostics and `npm run build` fo
 
 ## Features
 
-- Live statistics for the DACH, Nordic, ASEAN, Far East and America pools
+- Live statistics for the Aiden, Wesley, Harper, Rowan and Ellis pools
 - Block, payment and miner explorers with pool selection and pagination
 - Wallet and worker views, including the `/wallet`, `/w`, and `/coreid` URL aliases
 - Step-by-step CoreMiner manual on `/start-mining` and `/docs`, including the `scripts/mine.sh` menu and pool updates
@@ -25,7 +25,9 @@ Use `npm run check` for Svelte and TypeScript diagnostics and `npm run build` fo
 
 The SvelteKit endpoints under `/api/pool/[region]/...` proxy the pool's **v2 API** (`/v2/api/...`). `/api/price/[currency]` reads the public Core Exposed FX pair `XCB → currency` at `/obp/v6.0.0/fx/xcb/{currency}` and returns the fiat value of one XCB. The calculator and wallet payment estimates use this rate. Mining servers and default pool API origins are defined in `src/lib/ctr/config.ts`.
 
-The Postman collection is in the neighboring `pool` project at `docs/postman/CatchThatRabbit-Pool-API.postman_collection.json`. Its API hostname pattern is `api-{region}.catchthatrabbit.com`. Set the server-side environment variables `CTR_POOL_API_DE`, `CTR_POOL_API_FI`, `CTR_POOL_API_SG`, `CTR_POOL_API_HK`, and `CTR_POOL_API_AM` to override individual origins when deployment hostnames differ. Values must be origins such as `https://api-de.catchthatrabbit.com` (include a port if needed).
+The Postman collection is in the neighboring `pool` project at `docs/postman/CatchThatRabbit-Pool-API.postman_collection.json`. Its API hostname pattern is `api-{pool-name}.catchthatrabbit.com`. Set the server-side environment variables `CTR_POOL_API_AIDEN`, `CTR_POOL_API_WESLEY`, `CTR_POOL_API_HARPER`, `CTR_POOL_API_ROWAN`, and `CTR_POOL_API_ELLIS` to override individual origins when deployment hostnames differ. Values must be origins such as `https://api-aiden.catchthatrabbit.com` (include a port if needed).
+
+Before deployment, create DNS and services for each named mining host (`<name>.catchthatrabbit.com:8008`) and matching API host (`api-<name>.catchthatrabbit.com`). The website uses these names directly.
 
 Run `npm run test:api` to check the sorted-worker response shape and MCP tools.
 
@@ -43,7 +45,7 @@ The website serves a free, anonymous, read-only [MCP Streamable HTTP](https://mo
 }
 ```
 
-Available tools are `list_pools`, `get_pool_stats`, `get_pool_settings`, `get_pool_blocks`, `get_pool_payments`, `get_pool_account`, and `get_pool_workers`. They expose public information for the DE, FI, SG, HK, and AM pools. List queries accept a page size of 1–50 and an offset of 0–100000. Wallet tools require a 44-character hexadecimal Core address. The connector calls the website's `/api/pool/[region]/...` route, which reads the pool's v2 API; pool data remains hosted by the pools. Upstream errors are returned as MCP tool errors. The endpoint requires the website API to be enabled in site configuration.
+Available tools are `list_pools`, `get_pool_stats`, `get_pool_settings`, `get_pool_blocks`, `get_pool_payments`, `get_pool_account`, and `get_pool_workers`. They expose public information for the AIDEN, WESLEY, HARPER, ROWAN, and ELLIS pools. List queries accept a page size of 1–50 and an offset of 0–100000. Wallet tools require a 44-character hexadecimal Core address. The connector calls the website's `/api/pool/[region]/...` route, which reads the pool's v2 API; pool data remains hosted by the pools. Upstream errors are returned as MCP tool errors. The endpoint requires the website API to be enabled in site configuration.
 
 ## Deployment
 

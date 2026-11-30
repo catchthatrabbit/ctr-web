@@ -1,5 +1,5 @@
 <script lang="ts">
-	let { poolHost = 'fi.catchthatrabbit.com:8008', extraPoolHost = 'de.catchthatrabbit.com:8008' }: { poolHost?: string; extraPoolHost?: string } = $props();
+	let { poolHost = 'wesley.catchthatrabbit.com:8008', extraPoolHost = 'aiden.catchthatrabbit.com:8008' }: { poolHost?: string; extraPoolHost?: string } = $props();
 </script>
 
 <section class="mining-manual" aria-labelledby="mining-manual-title">

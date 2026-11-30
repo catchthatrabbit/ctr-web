@@ -16,14 +16,14 @@
 	const segments = $derived(path.split('/').filter(Boolean));
 	const kind = $derived(segments[0] ?? 'home');
 	const walletFromPath = $derived(['wallet-overview', 'wallet', 'w', 'coreid'].includes(kind) ? (segments[1] ?? '') : '');
-	let region = $state<Region>('DE');
+	let region = $state<Region>('AIDEN');
 	let walletInput = $state('');
 	let wallet = $state('');
 	let workerName = $state('worker1');
 	let threadCount = $state(1);
 	let workerMode = $state<'plain' | 'fediverse'>('plain');
 	let fediverseDomain = $state('');
-	let secondaryRegion = $state<Region>('FI');
+	let secondaryRegion = $state<Region>('WESLEY');
 	let tab = $state('matured');
 	let pageNumber = $state(0);
 	let statusFilter = $state('all');
@@ -45,7 +45,7 @@
 	let searching = $state(false);
 
 	const pool = $derived(pools[region]);
-	const suggestedExtraPool = $derived(`${pools[secondaryRegion === region ? (region === 'DE' ? 'FI' : 'DE') : secondaryRegion].server}:8008`);
+	const suggestedExtraPool = $derived(`${pools[secondaryRegion === region ? (region === 'AIDEN' ? 'WESLEY' : 'AIDEN') : secondaryRegion].server}:8008`);
 	const pathPool = $derived(segments[0] === 'coreid' && isRegion((segments[2] ?? '').toUpperCase()) ? (segments[2] ?? '').toUpperCase() as Region : undefined);
 	const walletAddress = $derived(walletFromPath || wallet);
 	const selectedWallet = $derived(page.url.searchParams.get('wallet') ?? '');
@@ -155,7 +155,7 @@
 		searching = false;
 		const found = regions.filter((_, index) => matches[index].status === 'fulfilled');
 		if (found.length > 1) void goto(`/pool-selection?wallet=${encodeURIComponent(value)}`);
-		else void goto(`/coreid/${encodeURIComponent(value)}/${found[0] ?? 'DE'}`);
+		else void goto(`/coreid/${encodeURIComponent(value)}/${found[0] ?? 'AIDEN'}`);
 	}
 
 	function copy(value: string) {

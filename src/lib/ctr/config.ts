@@ -1,9 +1,9 @@
 export const pools = {
-	DE: { name: 'DACH', description: 'Germany · Austria · Switzerland', server: 'de.catchthatrabbit.com', api: 'https://api-de.catchthatrabbit.com' },
-	FI: { name: 'Nordic', description: 'Finland · Norway · Sweden', server: 'fi.catchthatrabbit.com', api: 'https://api-fi.catchthatrabbit.com' },
-	SG: { name: 'ASEAN', description: 'Singapore · Thailand · Philippines', server: 'sg.catchthatrabbit.com', api: 'https://api-sg.catchthatrabbit.com' },
-	HK: { name: 'Far East', description: 'Hong Kong · China · Japan', server: 'hk.catchthatrabbit.com', api: 'https://api-hk.catchthatrabbit.com' },
-	AM: { name: 'America', description: 'United States · Mexico · Brazil', server: 'am.catchthatrabbit.com', api: 'https://api-am.catchthatrabbit.com' }
+	AIDEN: { name: 'Aiden', description: 'Germany · Austria · Switzerland', server: 'aiden.catchthatrabbit.com', api: 'https://api-aiden.catchthatrabbit.com' },
+	WESLEY: { name: 'Wesley', description: 'Finland · Norway · Sweden', server: 'wesley.catchthatrabbit.com', api: 'https://api-wesley.catchthatrabbit.com' },
+	HARPER: { name: 'Harper', description: 'Singapore · Thailand · Philippines', server: 'harper.catchthatrabbit.com', api: 'https://api-harper.catchthatrabbit.com' },
+	ROWAN: { name: 'Rowan', description: 'Hong Kong · China · Japan', server: 'rowan.catchthatrabbit.com', api: 'https://api-rowan.catchthatrabbit.com' },
+	ELLIS: { name: 'Ellis', description: 'United States · Mexico · Brazil', server: 'ellis.catchthatrabbit.com', api: 'https://api-ellis.catchthatrabbit.com' }
 } as const;
 
 export type Region = keyof typeof pools;
