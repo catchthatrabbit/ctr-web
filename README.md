@@ -18,7 +18,8 @@ Use `npm run check` for Svelte and TypeScript diagnostics and `npm run build` fo
 - Live statistics for the DACH, Nordic, ASEAN, Far East and America pools
 - Block, payment and miner explorers with pool selection and pagination
 - Wallet and worker views, including the `/wallet`, `/w`, and `/coreid` URL aliases
-- Pool selection and downloadable `pool.cfg` miner configuration
+- Step-by-step CoreMiner manual on `/start-mining` and `/docs`, including the `scripts/mine.sh` menu and pool updates
+- Pool selection and downloadable `pool.cfg` with wallet, worker, thread count and `pool=host:port` entries
 - Profit calculator using network difficulty, live XCB rates, machine presets and electricity costs
 - Contact, documentation and blog pages from the prior site
 
